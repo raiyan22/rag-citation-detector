@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-audit"
+version = "0.1.0"
+description = "Audit RAG answers: sealed chunk ledger, citation support checks and poisoned-passage signals."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Md Raiyanul Islam" }]
+license = { file = "LICENSE" }
+keywords = ["rag", "retrieval", "citation", "data-poisoning", "prompt-injection", "ai-security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+rag-audit = "rag_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_audit = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
